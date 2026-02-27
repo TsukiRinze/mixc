@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>万象城2026餐饮计划 (含AI营销助手)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ==========================================================
+           1. CORE SETUP & RESET
+           ========================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            display: grid;
+            gap: 40px;
+            grid-template-columns: 1fr;
+            padding: 40px 0;
+            place-items: center;
+        }
+
+        /* Slide Container Strict Bounds */
+        .slide-container {
+            align-items: flex-start;
+            background-color: #FFFBF0; /* Warm Cream background */
+            border-radius: 32px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            font-family: 'Nunito', 'Noto Sans SC', sans-serif;
+            height: 720px;
+            overflow: hidden;
+            padding: 50px 60px;
+            position: relative;
+            width: 1280px;
+        }
+
+        /* Abstract Dopamine Blobs for Background Design */
+        .slide-container::before, .slide-container::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 0;
+        }
+        .slide-container::before {
+            background-color: rgba(255, 154, 158, 0.4);
+            height: 400px;
+            left: -100px;
+            top: -100px;
+            width: 400px;
+        }
+        .slide-container::after {
+            background-color: rgba(220, 253, 139, 0.4);
+            bottom: -150px;
+            height: 500px;
+            right: -100px;
+            width: 500px;
+        }
+
+        .slide-container > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ==========================================================
+           2. TYPOGRAPHY
+           ========================================================== */
+        h1, h2, h3, h4 {
+            color: #2D3436;
+            font-weight: 900;
+        }
+
+        p, li, td, th {
+            color: #2D3436;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .slide-title {
+            color: #FF6B6B;
+            font-size: 46px;
+            margin-bottom: 25px;
+            text-align: left;
+            width: 100%;
+        }
+
+        .content-area {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* ==========================================================
+           3. LAYOUT SPECIFIC STYLES
+           ========================================================== */
+
+        /* Title Slide */
+        .slide-container.title-slide {
+            align-items: center;
+            background: radial-gradient(circle at 50% 50%, #FF9A9E 0%, #FECFBE 100%);
+            justify-content: center;
+            padding: 0;
+            text-align: center;
+        }
+        .title-slide::before, .title-slide::after { display: none; }
+        .title-slide h1 {
+            color: #2D3436;
+            font-size: 85px;
+            margin-bottom: 25px;
+            text-shadow: 2px 4px 10px rgba(255,255,255,0.3);
+        }
+        .title-slide .subtitle {
+            color: #2D3436;
+            font-size: 34px;
+            font-weight: 700;
+            opacity: 0.9;
+        }
+
+        /* Section Title Slide */
+        .slide-container.section-title-slide {
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            text-align: center;
+        }
+        .section-title-slide::before, .section-title-slide::after { display: none; }
+        .section-title-slide h2 {
+            font-size: 70px;
+            margin-bottom: 20px;
+        }
+        .section-title-slide p {
+            font-size: 32px;
+            opacity: 0.8;
+        }
+
+        /* Grid Layouts */
+        .two-column {
+            display: grid;
+            gap: 40px;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+        }
+        
+        .three-column {
+            display: grid;
+            gap: 30px;
+            grid-template-columns: repeat(3, 1fr);
+            width: 100%;
+        }
+
+        .four-grid {
+            display: grid;
+            gap: 25px;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            height: 100%;
+            width: 100%;
+        }
+
+        /* Dopamine Tiles */
+        .dopamine-tile {
+            background-color: #FFF;
+            border-radius: 32px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            padding: 35px;
+            text-align: left;
+        }
+        .dopamine-tile h3 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+        .dopamine-tile p {
+            font-size: 20px;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .dopamine-tile .icon {
+            color: #FF6B6B;
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+        
+        /* Quarter/Month Layouts */
+        .quarter-layout {
+            display: flex;
+            gap: 40px;
+            height: 100%;
+            width: 100%;
+        }
+        .quarter-visual {
+            align-items: center;
+            border-radius: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+            width: 35%;
+        }
+        .quarter-visual i {
+            font-size: 100px;
+            margin-bottom: 20px;
+        }
+        .quarter-visual h3 {
+            color: #2D3436;
+            font-size: 36px;
+        }
+        .quarter-visual p {
+            font-size: 22px;
+            opacity: 0.8;
+        }
+        .quarter-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 65%;
+        }
+        .node-item {
+            background: #FFF;
+            border-left: 8px solid #FF6B6B;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            padding: 20px 25px;
+        }
+        .node-item h4 {
+            color: #FF6B6B;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .node-item p {
+            font-size: 19px;
+            margin: 0;
+        }
+
+        /* Staircase Rewards */
+        .staircase-box {
+            background: rgba(255,255,255,0.6);
+            border-radius: 20px;
+            margin-top: 15px;
+            padding: 20px;
+        }
+        .stair-row {
+            align-items: center;
+            display: flex;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+        .stair-row:last-child { margin-bottom: 0; }
+        .stair-badge {
+            background: #2D3436;
+            border-radius: 8px;
+            color: #FFF;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 5px 12px;
+        }
+        .stair-text { font-size: 19px; font-weight: 700; }
+
+        /* Custom List Elements */
+        .custom-bullets {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .custom-bullets li {
+            font-size: 21px;
+            margin-bottom: 25px;
+            padding-left: 65px;
+            position: relative;
+        }
+        .custom-bullets li i {
+            align-items: center;
+            background: #FFEAA7;
+            border-radius: 50%;
+            box-sizing: border-box;
+            color: #FF6B6B;
+            display: flex;
+            font-size: 24px;
+            height: 45px;
+            justify-content: center;
+            left: 0;
+            position: absolute;
+            top: 0;
+            width: 45px;
+        }
+
+        /* Progress/Level Cards */
+        .level-card {
+            background: #FFF;
+            border-radius: 32px;
+            border-top: 15px solid #FF9A9E;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+        }
+        .level-card .lvl-title {
+            align-items: baseline;
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .level-card .lvl-title h3 { font-size: 32px; margin: 0; }
+        .level-card .lvl-title span { color: #888; font-size: 18px; }
+        .level-card .lvl-tag {
+            background: #f1f5f9;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding: 5px 15px;
+        }
+        .level-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .level-card ul li {
+            border-bottom: 1px dashed #eee;
+            font-size: 19px;
+            padding: 12px 0;
+        }
+        .level-card ul li:last-child { border-bottom: none; }
+        
+        /* Soft Landing Box */
+        .soft-landing-box {
+            align-items: center;
+            background: linear-gradient(135deg, #DCFD8B, #a29bfe);
+            border-radius: 20px;
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            padding: 25px 40px;
+            width: 100%;
+        }
+        .soft-landing-box i { color: #FFF; font-size: 50px; }
+        .soft-landing-text h4 { color: #2D3436; font-size: 26px; margin-bottom: 5px; }
+        .soft-landing-text p { color: #2D3436; font-size: 20px; margin: 0; }
+
+        /* Q&A Slide */
+        .slide-container.qa-slide {
+            align-items: center;
+            background-color: #FF9E5E;
+            justify-content: center;
+            padding: 0;
+            text-align: center;
+        }
+        .qa-slide::before, .qa-slide::after { display: none; }
+        .qa-slide h2 {
+            color: #FFF;
+            font-size: 90px;
+            margin-bottom: 25px;
+        }
+        .qa-slide p {
+            color: #FFF;
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+        .qa-slide .contact-info {
+            background: rgba(0,0,0,0.1);
+            border-radius: 50px;
+            color: #FFF;
+            font-size: 26px;
+            font-weight: 700;
+            padding: 20px 50px;
+        }
+
+        /* ==========================================================
+           4. GEMINI AI ASSISTANT WIDGET STYLES
+           ========================================================== */
+        
+        .ai-fab {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #a29bfe, #FF9A9E);
+            border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            z-index: 1000;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 4px solid #FFF;
+        }
+
+        .ai-fab:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .ai-panel {
+            position: fixed;
+            bottom: 120px;
+            right: 40px;
+            width: 450px;
+            max-height: 80vh;
+            background: #FFF;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform-origin: bottom right;
+            transform: scale(0);
+            opacity: 0;
+            transition: all 0.3s ease;
+            font-family: 'Noto Sans SC', sans-serif;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .ai-panel.active {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .ai-header {
+            background: linear-gradient(135deg, #a29bfe, #FF9A9E);
+            padding: 20px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ai-header h3 {
+            margin: 0;
+            font-size: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ai-body {
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex-grow: 1;
+            background-color: #fdfdfd;
+        }
+
+        .ai-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ai-input-group label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2D3436;
+        }
+
+        .ai-select, .ai-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+            background: #fff;
+        }
+
+        .ai-select:focus, .ai-textarea:focus {
+            border-color: #FF9A9E;
+        }
+
+        .ai-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .ai-btn {
+            background: linear-gradient(90deg, #FF9A9E, #FF7675);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .ai-btn:hover {
+            opacity: 0.9;
+        }
+
+        .ai-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .ai-result {
+            background: #f1f5f9;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #2D3436;
+            margin-top: 10px;
+            display: none;
+            border-left: 4px solid #a29bfe;
+            white-space: pre-wrap;
+        }
+
+        .ai-loader {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+            color: #FF6B6B;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .spinner {
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    </style>
+</head>
+<body>
+
+    <!-- 1. Title Slide -->
+    <div class="slide-container title-slide" id="slide1">
+        <div class="title-layout">
+            <h1>万象星厨·美食探险家成长记</h1>
+            <p class="subtitle">多巴胺食光 · 双层积分成长体系与年度营销规划</p>
+        </div>
+    </div>
+
+    <!-- 2. Section 1 Title -->
+    <div class="slide-container section-title-slide" id="slide2" style="background-color: #DCFD8B;">
+        <h2>第一部分：核心机制</h2>
+        <p>双层积分游戏化成长路径，将会员消费与探索转化为长期粘性</p>
+    </div>
+
+    <!-- 3. Base vs Challenge Points -->
+    <div class="slide-container" id="slide3">
+        <h2 class="slide-title">积分双轨制：基础积累与趣味探索</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="dopamine-tile" style="background-color: #FFEAA7;">
+                    <div class="icon"><i class="fa-solid fa-coins"></i></div>
+                    <h3>基础积分：美味星</h3>
+                    <p><strong>机制：消费即积累。</strong><br><br>顾客在参与活动的任一餐厅消费，每1元即可累积1点“美味星”。这是维持会员基础活跃、升级等级和兑换常规礼品的核心数值保障，旨在鼓励顾客日常高频打卡。</p>
+                </div>
+                <div class="dopamine-tile" style="background-color: #FAB1A0;">
+                    <div class="icon"><i class="fa-solid fa-compass"></i></div>
+                    <h3>挑战积分：探索星</h3>
+                    <p><strong>机制：探索赢奖励。</strong><br><br>专为增加活动趣味性和探索性设置。会员通过完成商场内的新店首发打卡、跨菜系品鉴等多元任务后获取，专项用于解锁高阶权益和年终特殊大奖，防疲劳防流失。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Task 1: 新店先锋 -->
+    <div class="slide-container" id="slide4">
+        <h2 class="slide-title">挑战任务 ①：新店先锋</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="dopamine-tile" style="background-color: #DCFD8B;">
+                    <h3>首店/主题店专属探索</h3>
+                    <p>聚焦南昌万象城新开业的餐饮首店、特色主题店（如运动主题店、网红风餐厅），为其提供强力的首发客流支持。</p>
+                    <div class="staircase-box" style="background: rgba(0,0,0,0.05); margin-top: 30px;">
+                        <h4 style="margin-bottom: 10px; font-size: 22px;">防薅羊毛限制：</h4>
+                        <p style="font-size: 18px;">每位会员每月最多可参与 <strong>5家</strong> 新店打卡。新店名单每月1日在“一点万象”更新。</p>
+                    </div>
+                </div>
+                <div class="dopamine-tile" style="background-color: #FFF;">
+                    <h3 style="color:#FF6B6B;">阶梯奖励机制</h3>
+                    <div class="staircase-box">
+                        <div class="stair-row">
+                            <span class="stair-badge">基础</span>
+                            <span class="stair-text">单笔消费满大餐188元/小餐58元 ➔ 得 200探索星</span>
+                        </div>
+                        <div class="stair-row">
+                            <span class="stair-badge">进阶</span>
+                            <span class="stair-text">单月打卡 2家 新店 ➔ 额外奖励 150探索星</span>
+                        </div>
+                        <div class="stair-row">
+                            <span class="stair-badge">终极</span>
+                            <span class="stair-text">单月打卡 3家及以上 ➔ 额外 300探索星 + 专属菜品/饮品券</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Task 2: 品类猎手 -->
+    <div class="slide-container" id="slide5">
+        <h2 class="slide-title">挑战任务 ②：品类猎手</h2>
+        <div class="content-area">
+            <div class="dopamine-tile" style="width: 100%; margin-bottom: 30px; background-color: #E8D0FF; flex-direction: row; gap: 30px; align-items: center;">
+                <div style="flex: 1;">
+                    <h3>跨菜系深度打卡</h3>
+                    <p>将商场餐饮划分为 <strong>7大核心品类</strong>：火锅、日料、西餐、烤肉、正餐、小吃快餐、饮品甜品。鼓励会员走出舒适圈，拉动全品类商户业绩。</p>
+                </div>
+                <div style="flex: 1; text-align: right; font-size: 20px;">
+                    <em>规则：同品类多家商户仅计1次，每月可重复参与。记录当月清零。</em>
+                </div>
+            </div>
+            <div class="three-column">
+                <div class="dopamine-tile" style="background: #FFF; border: 2px solid #E8D0FF;">
+                    <h4 style="font-size: 24px; color: #a29bfe; margin-bottom: 15px;">初级猎手</h4>
+                    <p>单月打卡 <strong>3个</strong> 不同品类</p>
+                    <p style="color: #FF6B6B; font-weight: 700; margin-top: 15px; font-size: 24px;">🎁 奖励 100 探索星</p>
+                </div>
+                <div class="dopamine-tile" style="background: #FFF; border: 2px solid #a29bfe;">
+                    <h4 style="font-size: 24px; color: #a29bfe; margin-bottom: 15px;">资深猎手</h4>
+                    <p>单月打卡 <strong>5个</strong> 不同品类</p>
+                    <p style="color: #FF6B6B; font-weight: 700; margin-top: 15px; font-size: 24px;">🎁 奖励 300 探索星<br><span style="font-size:18px;">+ 通用饮品兑换券1张</span></p>
+                </div>
+                <div class="dopamine-tile" style="background: linear-gradient(135deg, #E8D0FF, #a29bfe); color: #FFF;">
+                    <h4 style="font-size: 24px; color: #FFF; margin-bottom: 15px;">全能猎手</h4>
+                    <p style="color: #FFF;">单月集齐 <strong>7个</strong> 全品类</p>
+                    <p style="color: #FFF; font-weight: 900; margin-top: 15px; font-size: 24px;">🎁 奖励 800 探索星<br><span style="font-size:18px;">+ 199元餐饮霸王餐兑换券</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Task 3: 社交之星 -->
+    <div class="slide-container" id="slide6">
+        <h2 class="slide-title">挑战任务 ③：社交之星</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="dopamine-tile" style="background-color: #FF9A9E; color: #FFF;">
+                    <h3 style="color:#FFF;"><i class="fa-solid fa-users"></i> 邀新裂变任务</h3>
+                    <p style="color:#FFF; margin-bottom: 20px;">以老带新，实现低成本获客。</p>
+                    <div class="staircase-box" style="background: rgba(255,255,255,0.2); color:#FFF;">
+                        <p style="color:#FFF; font-size:18px; margin-bottom: 10px;"><strong>基础：</strong>邀1人注册并首单满50元，双方各得200探索星。</p>
+                        <p style="color:#FFF; font-size:18px; margin-bottom: 10px;"><strong>进阶：</strong>单月邀3人 ➔ 额外得 200探索星。</p>
+                        <p style="color:#FFF; font-size:18px; margin-bottom: 10px;"><strong>爆发：</strong>单月邀5人 ➔ 额外得 500探索星。</p>
+                        <p style="color:#FFF; font-size:18px;"><strong>终极：</strong>单月邀10人 ➔ 额得 1200探索星 + 30元烘焙券/饮品甜品券。</p>
+                    </div>
+                </div>
+                <div class="dopamine-tile" style="background-color: #FFEAA7;">
+                    <h3><i class="fa-solid fa-camera-retro"></i> 社交晒单任务</h3>
+                    <p style="margin-bottom: 20px;">打造全网UGC口碑，提升商场自然流量。</p>
+                    <div class="staircase-box" style="background: rgba(0,0,0,0.05);">
+                        <p style="font-size:18px; margin-bottom: 10px;"><strong>基础：</strong>小红书/抖音/大众点评发布带图/视频的消费笔记，带话题#美食探险家并定位商场。审核通过奖励 50星/条。</p>
+                        <p style="font-size:18px; margin-bottom: 10px;"><strong>热度：</strong>点赞量超100 ➔ 额外得 300探索星。</p>
+                        <p style="font-size:18px; margin-bottom: 10px;"><strong>爆款：</strong>点赞量超500 ➔ 额外得 800探索星 + 饮品甜品兑换券1张。</p>
+                        <p style="font-size:16px; color:#666; margin-top: 15px;">* 每月最多提报4条，防作弊审核机制。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Task 4: 周期任务 -->
+    <div class="slide-container" id="slide7">
+        <h2 class="slide-title">挑战任务 ④：四季周期任务</h2>
+        <div class="content-area">
+            <div class="four-grid">
+                <div class="dopamine-tile" style="background-color: #DCFD8B; display: flex; flex-direction: row; align-items: center; gap: 20px;">
+                    <i class="fa-solid fa-leaf" style="font-size: 50px; color: #4b8b3b;"></i>
+                    <div>
+                        <h4 style="font-size: 24px; margin-bottom: 5px;">春季：开年食运</h4>
+                        <p>打卡3家春季时令菜餐厅<br><span style="color: #FF6B6B; font-weight: bold;">奖励 150 探索星</span></p>
+                    </div>
+                </div>
+                <div class="dopamine-tile" style="background-color: #74B9FF; display: flex; flex-direction: row; align-items: center; gap: 20px;">
+                    <i class="fa-solid fa-ice-cream" style="font-size: 50px; color: #FFF;"></i>
+                    <div>
+                        <h4 style="font-size: 24px; margin-bottom: 5px; color:#FFF;">夏季：盛夏食趣</h4>
+                        <p style="color:#FFF;">购买5份夏日限定饮品/冰品<br><span style="color: #FFEAA7; font-weight: bold;">奖励 150 探索星</span></p>
+                    </div>
+                </div>
+                <div class="dopamine-tile" style="background-color: #fdcb6e; display: flex; flex-direction: row; align-items: center; gap: 20px;">
+                    <i class="fa-solid fa-moon" style="font-size: 50px; color: #FFF;"></i>
+                    <div>
+                        <h4 style="font-size: 24px; margin-bottom: 5px; color:#FFF;">秋季：秋韵食光</h4>
+                        <p style="color:#FFF;">打卡3家秋季新品菜餐厅<br><span style="color: #FFF; font-weight: bold;">奖励 150 探索星</span></p>
+                    </div>
+                </div>
+                <div class="dopamine-tile" style="background-color: #FF7675; display: flex; flex-direction: row; align-items: center; gap: 20px;">
+                    <i class="fa-solid fa-fire-burner" style="font-size: 50px; color: #FFF;"></i>
+                    <div>
+                        <h4 style="font-size: 24px; margin-bottom: 5px; color:#FFF;">冬季：年终食惠</h4>
+                        <p style="color:#FFF;">打卡3家冬季限定餐厅<br><span style="color: #FFEAA7; font-weight: bold;">奖励 200 探索星</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. Member Growth LV1-LV3 -->
+    <div class="slide-container" id="slide8">
+        <h2 class="slide-title">会员成长路径：大众到中坚力量</h2>
+        <div class="content-area">
+            <div class="three-column">
+                <div class="level-card" style="border-color: #b2bec3;">
+                    <div class="lvl-title"><h3>LV1 入门食客</h3><span>0星</span></div>
+                    <div class="lvl-tag">定位：注册引流首单转化</div>
+                    <ul>
+                        <li><strong>【味蕾启程包】</strong></li>
+                        <li>满50减5元轻餐通用券</li>
+                        <li>满200减20元正餐启动券</li>
+                        <li><em style="font-size: 14px; color:#888;">(商户赞助或商场补贴，有效期7天，刺激即时消费)</em></li>
+                    </ul>
+                </div>
+                <div class="level-card" style="border-color: #74B9FF;">
+                    <div class="lvl-title"><h3>LV2 美食旅人</h3><span>累计5K星</span></div>
+                    <div class="lvl-tag" style="background:#E2F0FF;">定位：培养复购习惯</div>
+                    <ul>
+                        <li><strong>【会员日加倍】</strong></li>
+                        <li>指定会员日消费享双倍积分及特价菜</li>
+                        <li><strong>【生日礼遇】</strong></li>
+                        <li>生日月获赠指定饮品券</li>
+                    </ul>
+                </div>
+                <div class="level-card" style="border-color: #fdcb6e;">
+                    <div class="lvl-title"><h3>LV3 风味达人</h3><span>累计10K星</span></div>
+                    <div class="lvl-tag" style="background:#FFF8E1;">定位：解决痛点高频客群</div>
+                    <ul>
+                        <li><strong>【无忧停车】</strong></li>
+                        <li>每月赠 2张 2小时停车券</li>
+                        <li><strong>【新品尝鲜权】</strong></li>
+                        <li>季度一次，凭积分半价/免费兑换商户当季新品/霸王餐，助力推新</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. Member Growth LV4-LV5 & Soft Landing -->
+    <div class="slide-container" id="slide9">
+        <h2 class="slide-title">会员成长路径：殿堂尊享与保级机制</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="level-card" style="border-color: #FF9A9E; padding: 25px;">
+                    <div class="lvl-title"><h3>LV4 殿堂饕客</h3><span>累计15K星</span></div>
+                    <div class="lvl-tag" style="background:#ffebee;">定位：核心高净值客户</div>
+                    <ul>
+                        <li><strong>【免排队/优先号特权】</strong> 每月2张“美食通/优先券”，热门餐厅优先叫号/预留。</li>
+                        <li><strong>【专属下午茶】</strong> 季度获赠由商场提供的精致下午茶套餐一份。</li>
+                    </ul>
+                </div>
+                <div class="level-card" style="border-color: #a29bfe; padding: 25px;">
+                    <div class="lvl-title"><h3>LV5 万象星厨</h3><span>累计20K星</span></div>
+                    <div class="lvl-tag" style="background:#f3e5f5;">定位：顶级忠诚身份认同</div>
+                    <ul>
+                        <li><strong>【星厨管家】</strong> 企微专属对接订位、宴会布置等管家服务。</li>
+                        <li><strong>【年度定制礼】</strong> 年底赠送万象高端定制家宴礼盒。</li>
+                        <li><strong>【高阶停车礼】</strong> 全年周末节假日免费停车3小时。</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="soft-landing-box">
+                <i class="fa-solid fa-parachute-box"></i>
+                <div class="soft-landing-text">
+                    <h4>人性化保级机制 (Soft Landing)</h4>
+                    <p>若LV5会员年内未达5000星，不直接跌落谷底！次年降至LV4，并给予 <strong>3个月“保级挑战期”</strong>。期内消费达标即可满血恢复原等级，最大程度挽留高价值客户。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10. Section 2 Title -->
+    <div class="slide-container section-title-slide" id="slide10" style="background-color: #E8D0FF;">
+        <h2>第二部分：年度营销规划</h2>
+        <p>按季度划分不同主题，联动节庆节点，保持全年新鲜感</p>
+    </div>
+
+    <!-- 11. Q1 Plan -->
+    <div class="slide-container" id="slide11">
+        <h2 class="slide-title">第一季度 (1-3月)：暖锅年节 · 食味迎新</h2>
+        <div class="content-area">
+            <div class="quarter-layout">
+                <div class="quarter-visual" style="background: linear-gradient(135deg, #FF9A9E, #FF7675);">
+                    <i class="fa-solid fa-fire-burner" style="color: #FFF;"></i>
+                    <h3 style="color: #FFF;">迎新聚餐热潮</h3>
+                    <p style="color: #FFF; margin-top:15px;">主攻家庭家宴、高端宴请、情侣消费，回笼开年现金流。</p>
+                </div>
+                <div class="quarter-details">
+                    <div class="node-item">
+                        <h4>🎍 元旦 (1.1)：新年开味宴</h4>
+                        <p>消费满额赠新年积分红包（随机100-500分），积分直接抵现。</p>
+                    </div>
+                    <div class="node-item">
+                        <h4>🥣 腊八-小年：暖锅消费季</h4>
+                        <p>前50桌赠腊八小吃，推出储值加码（储500赠100积分）。</p>
+                    </div>
+                    <div class="node-item">
+                        <h4>🏮 春节-元宵：赣味团圆宴与猜灯谜</h4>
+                        <p>全业态双倍积分。元宵到店凭积分参与猜谜，赢火锅霸王餐。</p>
+                    </div>
+                    <div class="node-item">
+                        <h4>🌹 情人节 & 3.8妇女节</h4>
+                        <p>情侣限定双人餐兑换；女性到店享380积分抵38元专项福利。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 12. Q2 Plan -->
+    <div class="slide-container" id="slide12">
+        <h2 class="slide-title">第二季度 (4-6月)：春鲜万象 · 赣味寻新</h2>
+        <div class="content-area">
+            <div class="quarter-layout">
+                <div class="quarter-visual" style="background: linear-gradient(135deg, #DCFD8B, #55EFC4);">
+                    <i class="fa-solid fa-seedling" style="color: #2D3436;"></i>
+                    <h3 style="color: #2D3436;">时令尝鲜与踏青</h3>
+                    <p style="color: #2D3436; margin-top:15px;">激活踏青、亲子轻餐消费，引入新品牌试吃引流。</p>
+                </div>
+                <div class="quarter-details">
+                    <div class="node-item" style="border-left-color: #55EFC4;">
+                        <h4 style="color: #00b894;">🌱 清明-谷雨：赣味春鲜季</h4>
+                        <p>推出春笋/艾饺时令菜，新客尝鲜赠200积分，好评晒图再赠。</p>
+                    </div>
+                    <div class="node-item" style="border-left-color: #55EFC4;">
+                        <h4 style="color: #00b894;">🏕️ 五一 (5.1)：踏青食光</h4>
+                        <p>推出“轻食野餐盒”，活动期积分抵现比例翻倍（100分抵2元）。</p>
+                    </div>
+                    <div class="node-item" style="border-left-color: #55EFC4;">
+                        <h4 style="color: #00b894;">👩‍👧 母亲节 & 儿童节</h4>
+                        <p>亲子孝心套餐。积分兑换孝心券/儿童餐，消费赠甜汤或小礼品。</p>
+                    </div>
+                    <div class="node-item" style="border-left-color: #55EFC4;">
+                        <h4 style="color: #00b894;">🐉 端午 (6月中)：赣味端午宴</h4>
+                        <p>积分抽奖赢端午霸王餐，储值会员赠定制端午粽礼盒。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 13. Q3 Plan -->
+    <div class="slide-container" id="slide13">
+        <h2 class="slide-title">第三季度 (7-9月)：夏夜食光 · 潮玩万象</h2>
+        <div class="content-area">
+            <div class="quarter-layout">
+                <div class="quarter-visual" style="background: linear-gradient(135deg, #74B9FF, #a29bfe);">
+                    <i class="fa-solid fa-moon" style="color: #FFF;"></i>
+                    <h3 style="color: #FFF;">夜经济与暑期档</h3>
+                    <p style="color: #FFF; margin-top:15px;">主打消暑夜宵，主攻年轻学生与亲子客群，提升翻台率。</p>
+                </div>
+                <div class="quarter-details">
+                    <div class="node-item" style="border-left-color: #74B9FF;">
+                        <h4 style="color: #0984e3;">🍻 暑期 (7-8月)：夏夜潮玩季</h4>
+                        <p>餐饮延长至23点营业，18:00后消费享1.5倍积分，学生额外赠分。</p>
+                    </div>
+                    <div class="node-item" style="border-left-color: #74B9FF;">
+                        <h4 style="color: #0984e3;">✨ 七夕 (8月中)：星空夜宴</h4>
+                        <p>露台景观位套餐，600积分兑换红酒/甜品，打卡分享再赠200分。</p>
+                    </div>
+                    <div class="node-item" style="border-left-color: #74B9FF;">
+                        <h4 style="color: #0984e3;">🎒 立秋 & 开学季</h4>
+                        <p>贴秋膘烤肉套餐；推出学生特惠，与商场文具业态跨业态积分通兑。</p>
+                    </div>
+                    <div class="node-item" style="border-left-color: #74B9FF;">
+                        <h4 style="color: #0984e3;">🌕 中秋 (9月中)：月下团圆夜</h4>
+                        <p>开启高端中秋宴积分竞拍（888分起），普通会员积分兑换月饼。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 14. Q4 Plan -->
+    <div class="slide-container" id="slide14">
+        <h2 class="slide-title">第四季度 (10-12月)：秋味臻养 · 食鉴万象</h2>
+        <div class="content-area">
+            <div class="quarter-layout">
+                <div class="quarter-visual" style="background: linear-gradient(135deg, #fdcb6e, #e17055);">
+                    <i class="fa-solid fa-crab" style="color: #FFF;"></i>
+                    <h3 style="color: #FFF;">冲刺业绩与年终答谢</h3>
+                    <p style="color: #FFF; margin-top:15px;">主打湖鲜养生，结合双11大促，开启年终积分清零狂欢。</p>
+                </div>
+                <div class="quarter-details">
+                    <div class="node-item" style="border-left-color: #e17055;">
+                        <h4 style="color: #d63031;">🦀 国庆 (10.1)：赣味鲜食节</h4>
+                        <p>鄱阳湖鲜限定套餐，高端餐饮3倍积分，兑换大闸蟹品鉴礼。</p>
+                    </div>
+                    <div class="node-item" style="border-left-color: #e17055;">
+                        <h4 style="color: #d63031;">🛒 双11 - 双12：食惠狂欢季</h4>
+                        <p>10积分秒杀10元券、500分秒杀100元高端券，跨业态满额赠积分翻倍卡。</p>
+                    </div>
+                    <div class="node-item" style="border-left-color: #e17055;">
+                        <h4 style="color: #d63031;">🍲 冬至 (12月中)：暖食冬至</h4>
+                        <p>积分抽奖赢冬季暖锅套餐，到店消费即赠热饮。</p>
+                    </div>
+                    <div class="node-item" style="border-left-color: #e17055;">
+                        <h4 style="color: #d63031;">🎄 圣诞-年终：年度答谢</h4>
+                        <p>全业态积分清零兑换。年度消费TOP100赠全年9折特权，新年储值超级加码。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 15. Points Rules -->
+    <div class="slide-container" id="slide15">
+        <h2 class="slide-title">全年通用积分闭环：获取与消耗</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="dopamine-tile" style="background-color: #E2F0FF; border: 2px dashed #74B9FF;">
+                    <h3 style="color: #0984e3; text-align: center; margin-bottom: 30px;"><i class="fa-solid fa-arrow-down-long"></i> 多维度积分获取</h3>
+                    <ul class="custom-bullets">
+                        <li><i class="fa-solid fa-receipt"></i> <strong>基础消费：</strong> 餐饮1元=1积分，线上线下同步无门槛。</li>
+                        <li><i class="fa-solid fa-mobile-screen"></i> <strong>行为激励：</strong> 每日社群签到赠10分、带图好评赠50分、邀新双向获赠。</li>
+                        <li><i class="fa-solid fa-crown"></i> <strong>特权加乘：</strong> 银卡生日双倍、金卡全年额外0.5倍加成。</li>
+                    </ul>
+                </div>
+                <div class="dopamine-tile" style="background-color: #ffebee; border: 2px dashed #FF7675;">
+                    <h3 style="color: #d63031; text-align: center; margin-bottom: 30px;"><i class="fa-solid fa-arrow-up-long"></i> 高价值积分消耗</h3>
+                    <ul class="custom-bullets">
+                        <li><i class="fa-solid fa-money-bill-wave"></i> <strong>直接抵现：</strong> 大众餐饮100分抵1元，高端500分抵50元。</li>
+                        <li><i class="fa-solid fa-gift"></i> <strong>兑换福利：</strong> 每月更新餐饮券、霸王餐、周边礼品，保持新鲜。</li>
+                        <li><i class="fa-solid fa-gavel"></i> <strong>互动竞拍：</strong> 节点开启抽奖，高端节日开启稀缺权益竞拍。</li>
+                        <li><i class="fa-solid fa-shuffle"></i> <strong>跨界通兑：</strong> 兑换商场零售/体验业态，强化整体粘性。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 16. Trend Chart -->
+    <div class="slide-container" id="slide16">
+        <h2 class="slide-title">引流与核销转化预期趋势</h2>
+        <div class="content-area">
+            <div style="display: flex; flex-direction: column; gap: 25px; width: 100%;">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div style="flex: 0 0 150px; text-align: right; font-size: 24px; font-weight: 900; color: #2D3436;">第一季度</div>
+                    <div style="background: rgba(255,255,255,0.7); border-radius: 25px; flex-grow: 1; height: 45px;"><div style="background: linear-gradient(90deg, #FFEAA7, #FDCB6E); width: 45%; height: 100%; border-radius: 25px; display: flex; align-items: center; justify-content: flex-end; padding-right: 20px; color: #FFF; font-weight: 900; font-size: 22px;">45%</div></div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div style="flex: 0 0 150px; text-align: right; font-size: 24px; font-weight: 900; color: #2D3436;">第二季度</div>
+                    <div style="background: rgba(255,255,255,0.7); border-radius: 25px; flex-grow: 1; height: 45px;"><div style="background: linear-gradient(90deg, #E2F0FF, #74B9FF); width: 60%; height: 100%; border-radius: 25px; display: flex; align-items: center; justify-content: flex-end; padding-right: 20px; color: #FFF; font-weight: 900; font-size: 22px;">60%</div></div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div style="flex: 0 0 150px; text-align: right; font-size: 24px; font-weight: 900; color: #2D3436;">第三季度</div>
+                    <div style="background: rgba(255,255,255,0.7); border-radius: 25px; flex-grow: 1; height: 45px;"><div style="background: linear-gradient(90deg, #DCFD8B, #55EFC4); width: 80%; height: 100%; border-radius: 25px; display: flex; align-items: center; justify-content: flex-end; padding-right: 20px; color: #FFF; font-weight: 900; font-size: 22px;">80%</div></div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div style="flex: 0 0 150px; text-align: right; font-size: 24px; font-weight: 900; color: #2D3436;">第四季度</div>
+                    <div style="background: rgba(255,255,255,0.7); border-radius: 25px; flex-grow: 1; height: 45px;"><div style="background: linear-gradient(90deg, #FF9A9E, #FF7675); width: 95%; height: 100%; border-radius: 25px; display: flex; align-items: center; justify-content: flex-end; padding-right: 20px; color: #FFF; font-weight: 900; font-size: 22px;">95%</div></div>
+                </div>
+            </div>
+            <p style="font-size: 22px; font-weight: 700; margin-top: 50px; text-align: center; color: #2D3436;">随着双层积分体系的深入推进及季度主题营销的爆发，客流转化与会员积分核销率稳步攀升，预计将在第四季度年终答谢期达到全年峰值水平。</p>
+        </div>
+    </div>
+
+    <!-- 17. Section 3 Title -->
+    <div class="slide-container section-title-slide" id="slide17" style="background-color: #FEE140;">
+        <h2>第三部分：关键落地执行</h2>
+        <p>构建商场、商户、平台与消费者的完整共赢生态圈</p>
+    </div>
+
+    <!-- 18. Four Phases of Execution -->
+    <div class="slide-container" id="slide18">
+        <h2 class="slide-title">全年四大执行推进阶段</h2>
+        <div class="content-area">
+            <div class="four-grid">
+                <div class="dopamine-tile" style="background-color: #FFF; border-left: 10px solid #FF9A9E;">
+                    <h3 style="color: #FF6B6B;">阶段一：启航季 (第1-3月)</h3>
+                    <p><strong>主题：“首店寻味”探索赛</strong><br>重点推广场内首店、新店，发布“寻味地图”，集章打卡获探索星。联合推出专属套餐，设置高阶会员开业品鉴专场。</p>
+                </div>
+                <div class="dopamine-tile" style="background-color: #FFF; border-left: 10px solid #DCFD8B;">
+                    <h3 style="color: #4b8b3b;">阶段二：焕新季 (第4-6月)</h3>
+                    <p><strong>主题：“江西辣味”文化节</strong><br>深挖本地特色，联合场内代表品牌举办挑战赛。外场推出“辣味主题市集”，打造网红拍照点，吸引全家庭客群。</p>
+                </div>
+                <div class="dopamine-tile" style="background-color: #FFF; border-left: 10px solid #74B9FF;">
+                    <h3 style="color: #0984e3;">阶段三：共鸣季 (第7-9月)</h3>
+                    <p><strong>主题：“票根留客”计划</strong><br>与南昌本地CBA、演唱会主办方合作。凭7日内票根享万象餐饮折扣/赠菜及探索星。将外部巨量人流转化为场内消费留量。</p>
+                </div>
+                <div class="dopamine-tile" style="background-color: #FFF; border-left: 10px solid #fdcb6e;">
+                    <h3 style="color: #e17055;">阶段四：巅峰季 (第10-12月)</h3>
+                    <p><strong>主题：“年度星厨”加冕礼</strong><br>公布年度积分榜，表彰高等级会员。举办盛典开启稀缺权益积分竞拍，巩固顶级忠诚度，为次年蓄势。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 19. Merchant Alliance -->
+    <div class="slide-container" id="slide19">
+        <h2 class="slide-title">商户动员：建立引流与分成同盟</h2>
+        <div class="content-area">
+            <div class="two-column" style="align-items: center;">
+                <div>
+                    <ul class="custom-bullets">
+                        <li><i class="fa-solid fa-users-gear"></i> <strong>首期核心组建：</strong>邀请自带流量网红店、核心品类代表、高配合度商户成为首批联盟成员。</li>
+                        <li><i class="fa-solid fa-chart-line"></i> <strong>量化数据看板：</strong>通过POS/小程序透明展示核销笔数、新增注册数，证明实际引流效果。</li>
+                        <li><i class="fa-solid fa-ranking-star"></i> <strong>阶梯资源激励：</strong>
+                            <br>· <span style="color:#b2bec3; font-weight:bold;">青铜(参与)：</span>统管推文/海报露出。
+                            <br>· <span style="color:#636e72; font-weight:bold;">白银(增长)：</span>达标获单独推文1次。
+                            <br>· <span style="color:#fdcb6e; font-weight:bold;">黄金(贡献)：</span>TOP3获免费LED广告轮播。
+                        </li>
+                    </ul>
+                </div>
+                <div class="dopamine-tile" style="background-color: #FFEAA7; text-align: center; justify-content: center; padding: 50px;">
+                    <i class="fa-solid fa-handshake-angle" style="font-size: 100px; color: #FF6B6B; margin-bottom: 20px;"></i>
+                    <h3>化被动为共建者</h3>
+                    <p>清晰的“引流-分成”机制确保商家实际获利，商户越配合，商场赋能资源越多。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 20. Omnichannel & Q&A Closing -->
+    <div class="slide-container qa-slide" id="slide20">
+        <h2 style="font-size: 60px; margin-bottom: 40px;">万象星厨 · 开启2026全渠道爆发</h2>
+        <div class="three-column" style="width: 90%; margin: 0 auto 40px auto;">
+            <div class="dopamine-tile" style="background: rgba(255,255,255, 0.425); padding: 25px;">
+                <h4 style="color:#e17055; font-size:24px; margin-bottom:10px;">💳 外部平台协同</h4>
+                <p style="font-size:16px;">对接本地银行/生活平台，首页专区展示权益，互换资源引流。</p>
+            </div>
+            <div class="dopamine-tile" style="background: rgba(255, 255, 255, 0.425); padding: 25px;">
+                <h4 style="color:#e17055; font-size:24px; margin-bottom:10px;">📱 KOL矩阵传播</h4>
+                <p style="font-size:16px;">资源置换头部达人造势，发起#美食探险家 挑战引发圈层热议。</p>
+            </div>
+            <div class="dopamine-tile" style="background: rgba(255,255,255,0.425); padding: 25px;">
+                <h4 style="color:#e17055; font-size:24px; margin-bottom:10px;">💻 数字化赋能</h4>
+                <p style="font-size:16px;">依托“一点万象”打造专属页面，贯穿预热、爆发、收尾全生命周期。</p>
+            </div>
+        </div>
+        <div class="contact-info" style="font-size: 22px;">
+            感谢聆听 · The MixC 南昌万象城餐饮组
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- AI ASSISTANT WIDGET (GEMINI API INTEGRATION) -->
+    <!-- ========================================== -->
+
+    <!-- Floating Action Button -->
+    <div class="ai-fab" id="aiFab" onclick="toggleAIPanel()" title="唤起万象AI营销助手">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+    </div>
+
+    <!-- Slide-out AI Panel -->
+    <div class="ai-panel" id="aiPanel">
+        <div class="ai-header">
+            <h3><i class="fa-solid fa-wand-magic-sparkles"></i> 万象营销AI助手</h3>
+            <button class="ai-close" onclick="toggleAIPanel()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="ai-body">
+            <p style="font-size: 13px; color: #666; margin-bottom: 5px;">基于提案内容，为您实时生成小红书爆款文案或社群活动话术。</p>
+            
+            <div class="ai-input-group">
+                <label for="aiQuarter">📍 选择营销节点</label>
+                <select id="aiQuarter" class="ai-select">
+                    <option value="第一季度：暖锅年节·食味迎新">Q1 暖锅年节·食味迎新</option>
+                    <option value="第二季度：春鲜万象·赣味寻新">Q2 春鲜万象·赣味寻新</option>
+                    <option value="第三季度：夏夜食光·潮玩万象">Q3 夏夜食光·潮玩万象</option>
+                    <option value="第四季度：秋味臻养·食鉴万象">Q4 秋味臻养·食鉴万象</option>
+                    <option value="首店开业预热">新店先锋：首店开业预热</option>
+                </select>
+            </div>
+
+            <div class="ai-input-group">
+                <label for="aiDetails">📝 补充细节 (如商户名、特价菜)</label>
+                <textarea id="aiDetails" class="ai-textarea" placeholder="例如：季季红火锅推出58元双人餐，邀请大家来打卡赚取探索星..."></textarea>
+            </div>
+
+            <div class="ai-input-group" style="flex-direction: row; gap: 10px;">
+                <button class="ai-btn" id="btnXiaohongshu" onclick="generateCopy('xiaohongshu')" style="flex:1;">
+                    ✨ 生成小红书笔记
+                </button>
+                <button class="ai-btn" id="btnCommunity" onclick="generateCopy('wechat')" style="flex:1; background: linear-gradient(90deg, #DCFD8B, #a29bfe); color: #2D3436;">
+                    ✨ 生成社群话术
+                </button>
+            </div>
+
+            <div class="ai-loader" id="aiLoader">
+                <i class="fa-solid fa-spinner spinner"></i> AI正在施展多巴胺魔法...
+            </div>
+
+            <div class="ai-result" id="aiResult"></div>
+        </div>
+    </div>
+
+    <script>
+// ==========================================
+// DIFY API INTEGRATION
+// ==========================================
+
+// Toggle the AI Panel
+function toggleAIPanel() {
+    const panel = document.getElementById('aiPanel');
+    panel.classList.toggle('active');
+}
+
+// Dify API Configuration
+// 如果你使用的是私有部署的 Dify，请将此处替换为你的部署域名，例如 "http://你的IP/v1/workflows/run"
+const difyApiKey = "app-2X1Z9b1PmePhcSYd7zUObP0q"; 
+const difyUrl = "https://dify-api.crc.com.cn/v1/workflows/run"
+
+// Exponential backoff wait
+const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+// Function to call Dify Workflow API with exponential backoff
+async function fetchDifyWithRetry(prompt) {
+    const payload = {
+        "inputs": {
+            // 对应你在 Dify 开始节点设置的变量名
+            "user_input": prompt 
+        },
+        "response_mode": "blocking", // 使用阻塞模式等待全文返回
+        "user": "mixc-operator"      // 用户标识，可自定义
+    };
+
+    const retries = [1000, 2000, 4000, 8000];
+    let lastError;
+
+    for (let i = 0; i <= retries.length; i++) {
+        try {
+            const response = await fetch(difyUrl, {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${difyApiKey}` // Dify 的鉴权方式
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            
+            // 解析 Dify Workflow blocking 模式的返回结构
+            // 假设你在结束节点输出的变量名为 "text"
+            if (data.data && data.data.outputs && data.data.outputs.text) {
+                return data.data.outputs.text;
+            } else {
+                console.error("Dify 返回的完整数据:", data);
+                throw new Error("Invalid response format from Dify API");
+            }
+        } catch (error) {
+            lastError = error;
+            if (i < retries.length) {
+                await wait(retries[i]);
+            }
+        }
+    }
+    throw lastError;
+}
+
+// Function to handle the generate button click
+async function generateCopy(type) {
+    const quarter = document.getElementById('aiQuarter').value;
+    const details = document.getElementById('aiDetails').value;
+    const resultBox = document.getElementById('aiResult');
+    const loader = document.getElementById('aiLoader');
+    const btn1 = document.getElementById('btnXiaohongshu');
+    const btn2 = document.getElementById('btnCommunity');
+
+    // Set UI to loading state
+    resultBox.style.display = 'none';
+    resultBox.innerHTML = '';
+    loader.style.display = 'block';
+    btn1.disabled = true;
+    btn2.disabled = true;
+
+    // Construct Prompt based on type
+    // 注意：系统设定 (角色设定) 已经转移到了 Dify 的 LLM 节点中，这里只传具体任务
+    let prompt = "";
+    if (type === 'xiaohongshu') {
+        prompt = `请根据以下信息，写一篇小红书探店/活动预热笔记。
+        营销节点/主题：${quarter}
+        补充细节：${details || "无特定补充，请根据主题自由发挥"}
+        要求：
+        1. 标题抓人眼球（含emoji）。
+        2. 正文分段清晰，有场景感和食欲感。
+        3. 必须提及并解释如何通过本次活动获取“探索星”或“美味星”积分（例如打卡几家店、集齐什么品类）。
+        4. 结尾加上合适的Hashtag（如 #南昌万象城 #美食探险家 等）。字数控制在250-350字。`;
+    } else {
+        prompt = `请根据以下信息，为吃货VIP福利微信社群写一段活动宣发话术。
+        营销节点/主题：${quarter}
+        补充细节：${details || "无特定补充，请根据主题自由发挥"}
+        要求：
+        1. 第一句要快速破冰，带出专属福利感。
+        2. 用精炼的要点（bullet points）说清楚活动机制（尤其是怎么攒“美味星”和赚“探索星”，以及能兑换什么霸王餐/特权）。
+        3. 带有强烈的行动号召（Call to Action）。
+        4. 多用活泼的emoji，语气像一个热情的商场福利官。字数控制在200字左右。`;
+    }
+
+    try {
+        const responseText = await fetchDifyWithRetry(prompt);
+        
+        // Format the text and display
+        // 将 Markdown 换行转换为 HTML 换行
+        resultBox.innerHTML = responseText.replace(/\n/g, '<br>');
+        resultBox.style.display = 'block';
+    } catch (error) {
+        console.error("生成失败:", error);
+        resultBox.innerHTML = `<span style="color:red;"><i class="fa-solid fa-triangle-exclamation"></i> 抱歉，AI开小差了，请稍后再试或检查网络状态。</span>`;
+        resultBox.style.display = 'block';
+    } finally {
+        // Restore UI
+        loader.style.display = 'none';
+        btn1.disabled = false;
+        btn2.disabled = false;
+    }
+}
+    </script>
+</body>
+</html>
